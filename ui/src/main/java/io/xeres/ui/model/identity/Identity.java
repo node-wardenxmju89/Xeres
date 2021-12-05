@@ -19,10 +19,18 @@
 
 package io.xeres.ui.model.identity;
 
+import io.xeres.common.id.GxsId;
+import io.xeres.common.identity.Type;
+
+import java.time.Instant;
+
 public class Identity
 {
 	private long id;
 	private String name;
+	private GxsId gxsId;
+	private Instant created;
+	private Type type;
 
 	public long getId()
 	{
@@ -42,5 +50,35 @@ public class Identity
 	public void setName(String name)
 	{
 		this.name = name;
+	}
+
+	public GxsId getGxsId()
+	{
+		return gxsId;
+	}
+
+	public void setGxsId(GxsId gxsId)
+	{
+		this.gxsId = gxsId;
+	}
+
+	public Instant getCreated()
+	{
+		return created;
+	}
+
+	public void setCreated(Instant created)
+	{
+		this.created = created;
+	}
+
+	public Type getType()
+	{
+		return type;
+	}
+
+	public void setType(Type type)
+	{
+		this.type = type;
 	}
 }
