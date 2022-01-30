@@ -19,7 +19,7 @@
 
 package io.xeres.app.database.repository;
 
-import io.xeres.app.database.model.chatroom.ChatRoom;
+import io.xeres.app.database.model.chat.ChatRoom;
 import io.xeres.app.database.model.identity.Identity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
