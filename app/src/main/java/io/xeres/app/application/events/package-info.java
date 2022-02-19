@@ -21,6 +21,6 @@
  * This package contains Spring application events.
  *
  * <b>Beware:</b> those events are <b>synchronous</b> which means they'll run in the thread sending them. If you need asynchronous events,
- * send them with CompletableFuture.async(). But prefer the REST API if possible.
+ * send them with CompletableFuture.runAsync((NoSuppressedRunnable) ...). But prefer the REST API if possible.
  */
 package io.xeres.app.application.events;
