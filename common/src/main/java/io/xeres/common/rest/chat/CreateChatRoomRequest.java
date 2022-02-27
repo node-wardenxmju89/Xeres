@@ -19,6 +19,8 @@
 
 package io.xeres.common.rest.chat;
 
+import io.xeres.common.dto.chat.ChatRoomVisibility;
+
 import javax.validation.constraints.NotNull;
 
 public record CreateChatRoomRequest(
@@ -26,7 +28,12 @@ public record CreateChatRoomRequest(
 		String name,
 
 		@NotNull
-		String topic
+		String topic,
+
+		@NotNull
+		ChatRoomVisibility visibility,
+
+		boolean signedIdentities
 )
 {
 }
