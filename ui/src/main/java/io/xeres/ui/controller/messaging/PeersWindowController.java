@@ -60,7 +60,7 @@ public class PeersWindowController implements WindowController
 	@Override
 	public void initialize()
 	{
-		var root = new TreeItem<PeerHolder>(new PeerHolder());
+		var root = new TreeItem<>(new PeerHolder());
 		root.setExpanded(true);
 		peersTree.setRoot(root);
 		peersTree.setShowRoot(false);
