@@ -19,38 +19,27 @@
 
 package io.xeres.app.xrs.common;
 
-import java.util.Arrays;
+import javax.persistence.Embeddable;
+import javax.persistence.Enumerated;
 
+@Embeddable
 public class Image
 {
 	public enum Type
 	{
-		UNKNOWN(0),
-		PNG(1),
-		JPEG(2);
-
-		private final int value;
-
-		Type(int value)
-		{
-			this.value = value;
-		}
-
-		public int getValue()
-		{
-			return value;
-		}
-
-		public static Type fromValue(int value)
-		{
-			return Arrays.stream(Type.values())
-					.filter(type -> type.getValue() == value)
-					.findFirst().orElse(Type.UNKNOWN);
-		}
+		UNKNOWN,
+		PNG,
+		JPEG
 	}
 
-	private final Type type;
-	private final byte[] data;
+	@Enumerated
+	private Type type;
+	private byte[] data;
+
+	public Image()
+	{
+		// Needed for JPA
+	}
 
 	public Image(Type type, byte[] data)
 	{
