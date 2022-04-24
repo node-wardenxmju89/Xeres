@@ -23,7 +23,7 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-class TunnelCache
+class TunnelCache // XXX: not sure it's the right class... it's not really a "cache"
 {
 	private static final Duration MAXIMUM_IDLE_TIME = Duration.ofMinutes(1); // maximum time a tunnel can stay without traffic
 
