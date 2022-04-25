@@ -25,11 +25,24 @@ import java.lang.annotation.Target;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
+/**
+ * Marks an item's field as serializable.
+ */
 @Retention(RUNTIME)
 @Target(FIELD)
 public @interface RsSerialized
 {
+	/**
+	 * Sets the TLV type, only useful for TLV fields.
+	 *
+	 * @return the TLV type (default: NONE)
+	 */
 	TlvType tlvType() default TlvType.NONE;
 
+	/**
+	 * Sets the EnumSet's type size.
+	 *
+	 * @return the EnumSet's type size (default: INTEGER)
+	 */
 	FieldSize fieldSize() default FieldSize.INTEGER;
 }
