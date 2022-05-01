@@ -19,22 +19,20 @@
 
 package io.xeres.app.xrs.service.turtle.item;
 
-import io.xeres.app.xrs.item.Item;
 import io.xeres.app.xrs.serialization.RsSerialized;
 
-public class TurtleGenericSearchResultItem extends Item
+public class TurtleGenericSearchResultItem extends TurtleSearchResultItem
 {
-	@RsSerialized
-	private int requestId;
-
-	@RsSerialized
-	private short depth; // Always set to 0, not used
-
 	@RsSerialized
 	private byte[] searchData; // XXX: not sure it's the right data type
 
 	public TurtleGenericSearchResultItem()
 	{
 		// Required
+	}
+
+	public byte[] getSearchData()
+	{
+		return searchData;
 	}
 }

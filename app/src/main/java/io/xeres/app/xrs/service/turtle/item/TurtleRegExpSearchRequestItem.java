@@ -19,33 +19,16 @@
 
 package io.xeres.app.xrs.service.turtle.item;
 
-import io.xeres.app.xrs.item.Item;
 import io.xeres.app.xrs.serialization.RsSerialized;
 
-public class TurtleRegExpSearchRequestItem extends Item
+public class TurtleRegExpSearchRequestItem extends TurtleFileSearchRequestItem implements Cloneable
 {
-	@RsSerialized
-	private int requestId;
-
-	@RsSerialized
-	private short depth;
-
 	@RsSerialized
 	private String expression;
 
 	public TurtleRegExpSearchRequestItem()
 	{
 		// Required
-	}
-
-	public int getRequestId()
-	{
-		return requestId;
-	}
-
-	public short getDepth()
-	{
-		return depth;
 	}
 
 	public String getExpression()
@@ -55,13 +38,28 @@ public class TurtleRegExpSearchRequestItem extends Item
 
 	// XXX: implements regexp system, see rsexpr.cc
 
+
+	@Override
+	public String getKeywords()
+	{
+		return expression;
+	}
+
 	@Override
 	public String toString()
 	{
 		return "TurtleRegExpSearchRequestItem{" +
-				"requestId=" + requestId +
-				", depth=" + depth +
+				"requestId=" + getRequestId() +
+				", depth=" + getDepth() +
 				", expression='" + expression + '\'' +
 				'}';
+	}
+
+	@Override
+	public TurtleRegExpSearchRequestItem clone()
+	{
+		TurtleRegExpSearchRequestItem clone = (TurtleRegExpSearchRequestItem) super.clone();
+		// TODO: copy mutable state here, so the clone can't change the internals of the original
+		return clone;
 	}
 }

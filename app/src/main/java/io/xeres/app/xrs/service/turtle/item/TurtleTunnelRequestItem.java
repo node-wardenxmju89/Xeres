@@ -62,6 +62,11 @@ public class TurtleTunnelRequestItem extends Item implements Cloneable
 		return depth;
 	}
 
+	public void setDepth(short depth)
+	{
+		this.depth = depth;
+	}
+
 	@Override
 	public String toString()
 	{
