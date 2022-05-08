@@ -21,7 +21,9 @@ package io.xeres.app.xrs.service.turtle.item;
 
 import io.xeres.app.xrs.serialization.RsSerialized;
 
-public class TurtleGenericSearchResultItem extends TurtleSearchResultItem
+import java.util.Arrays;
+
+public class TurtleGenericSearchResultItem extends TurtleSearchResultItem implements Cloneable
 {
 	@RsSerialized
 	private byte[] searchData; // XXX: not sure it's the right data type
@@ -34,5 +36,27 @@ public class TurtleGenericSearchResultItem extends TurtleSearchResultItem
 	public byte[] getSearchData()
 	{
 		return searchData;
+	}
+
+	@Override
+	public int getCount()
+	{
+		return searchData.length / 50; // XXX: this is an estimate... probably wrong
+	}
+
+	@Override
+	public TurtleGenericSearchResultItem clone()
+	{
+		var clone = (TurtleGenericSearchResultItem) super.clone();
+		// XXXX: not sure if I have to copy...
+		return clone;
+	}
+
+	@Override
+	public String toString()
+	{
+		return "TurtleGenericSearchResultItem{" +
+				"searchData=" + Arrays.toString(searchData) +
+				'}';
 	}
 }
