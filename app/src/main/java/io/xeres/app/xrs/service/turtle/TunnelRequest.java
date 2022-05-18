@@ -35,8 +35,8 @@ class TunnelRequest
 	public TunnelRequest(LocationId source, int depth)
 	{
 		this.source = source;
-		this.depth = depth;
 		this.lastUsed = Instant.now();
+		this.depth = depth;
 		this.responses = new HashSet<>();
 	}
 
