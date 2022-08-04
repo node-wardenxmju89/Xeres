@@ -37,12 +37,12 @@ class OnionAddressTest
 	@Test
 	void OnionAddress_IsValidAddress_OK()
 	{
-		assertTrue(isValidAddress("answerszuvs3gg2l64e6hmnryudl5zgrmwm3vh65hzszdghblddvfiqd.onion"));
+		assertTrue(isValidAddress("answerszuvs3gg2l64e6hmnryudl5zgrmwm3vh65hzszdghblddvfiqd.onion:1234"));
 	}
 
 	@Test
 	void OnionAddress_IsValidAddress_Fail()
 	{
-		assertFalse(isValidAddress("3g2upl4pq6kufc4m.onion"));
+		assertFalse(isValidAddress("3g2upl4pq6kufc4m.onion:1234"));
 	}
 }

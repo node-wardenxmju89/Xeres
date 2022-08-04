@@ -27,7 +27,14 @@ public final class DomainNameSocketAddress extends SocketAddress
 
 	private DomainNameSocketAddress(String name)
 	{
-		this.name = name;
+		if (name.contains(":"))
+		{
+			throw new IllegalArgumentException("DomainNameSocketAddress is only usable for domains alone, not domain/ports");
+		}
+		else
+		{
+			this.name = name;
+		}
 	}
 
 	public static DomainNameSocketAddress of(String name)
