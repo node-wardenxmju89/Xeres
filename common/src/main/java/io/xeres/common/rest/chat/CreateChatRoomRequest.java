@@ -19,8 +19,6 @@
 
 package io.xeres.common.rest.chat;
 
-import io.xeres.common.dto.chat.ChatRoomVisibility;
-
 import javax.validation.constraints.NotNull;
 
 public record CreateChatRoomRequest(
