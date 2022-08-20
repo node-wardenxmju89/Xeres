@@ -25,7 +25,8 @@ public record SettingsDTO(
 		String i2pSocksHost,
 		int i2pSocksPort,
 		boolean upnpEnabled,
-		boolean broadcastDiscoveryEnabled
+		boolean broadcastDiscoveryEnabled,
+		boolean dhtEnabled
 )
 {
 }
