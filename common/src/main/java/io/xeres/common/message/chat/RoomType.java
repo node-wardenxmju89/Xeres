@@ -19,9 +19,10 @@
 
 package io.xeres.common.message.chat;
 
-import java.util.Locale;
+import io.xeres.common.i18n.I18nEnum;
+import io.xeres.common.i18n.I18nUtils;
 
-public enum RoomType
+public enum RoomType implements I18nEnum
 {
 	PRIVATE,
 	PUBLIC;
@@ -29,6 +30,6 @@ public enum RoomType
 	@Override
 	public String toString()
 	{
-		return super.toString().toLowerCase(Locale.ROOT);
+		return I18nUtils.getEnumString(getMessageKey(this));
 	}
 }
