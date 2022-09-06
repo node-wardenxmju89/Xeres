@@ -19,10 +19,11 @@
 
 package io.xeres.app.net.protocol.i2p;
 
+import io.xeres.common.protocol.i2p.I2pAddress;
 import io.xeres.testutils.TestUtils;
 import org.junit.jupiter.api.Test;
 
-import static io.xeres.app.net.protocol.i2p.I2pAddress.isValidAddress;
+import static io.xeres.common.protocol.i2p.I2pAddress.isValidAddress;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
