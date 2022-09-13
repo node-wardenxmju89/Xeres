@@ -19,7 +19,6 @@
 
 package io.xeres.app.xrs.service.status;
 
-import org.apache.commons.lang3.SystemUtils;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,24 +26,9 @@ public class IdleChecker
 {
 	private final GetIdleTime getIdleTime;
 
-	public IdleChecker()
+	public IdleChecker(@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection") GetIdleTime getIdleTime)
 	{
-		if (SystemUtils.IS_OS_WINDOWS)
-		{
-			getIdleTime = new GetIdleTimeWindows();
-		}
-		else if (SystemUtils.IS_OS_LINUX)
-		{
-			getIdleTime = new GetIdleTimeLinux();
-		}
-		else if (SystemUtils.IS_OS_MAC)
-		{
-			getIdleTime = new GetIdleTimeMac();
-		}
-		else
-		{
-			getIdleTime = new GetIdleTimeGeneric();
-		}
+		this.getIdleTime = getIdleTime;
 	}
 
 	public int getIdleTime()

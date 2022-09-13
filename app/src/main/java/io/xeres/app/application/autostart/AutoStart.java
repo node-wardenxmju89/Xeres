@@ -19,7 +19,6 @@
 
 package io.xeres.app.application.autostart;
 
-import org.apache.commons.lang3.SystemUtils;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,16 +26,9 @@ public class AutoStart
 {
 	private final AutoStarter autoStarter;
 
-	public AutoStart()
+	public AutoStart(AutoStarter autoStarter)
 	{
-		if (SystemUtils.IS_OS_WINDOWS)
-		{
-			autoStarter = new AutoStarterWindows();
-		}
-		else
-		{
-			autoStarter = new AutoStarterGeneric();
-		}
+		this.autoStarter = autoStarter;
 	}
 
 	public boolean isSupported()
