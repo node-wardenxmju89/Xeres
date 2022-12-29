@@ -21,4 +21,9 @@ package io.xeres.common.rest.notification;
 
 public record StatusNotificationResponse(Integer currentUsers, Integer totalUsers, NatStatus natStatus, DhtInfo dhtInfo)
 {
+
+	public boolean isEmpty()
+	{
+		return currentUsers == null && totalUsers == null && natStatus == null && dhtInfo == null;
+	}
 }
