@@ -22,9 +22,10 @@ package io.xeres.common.dto.forum;
 import io.xeres.common.id.GxsId;
 
 public record ForumDTO(
-	GxsId id,
-	String name,
-	String description
+		long id,
+		GxsId gxsId,
+		String name,
+		String description
 )
 {
 }

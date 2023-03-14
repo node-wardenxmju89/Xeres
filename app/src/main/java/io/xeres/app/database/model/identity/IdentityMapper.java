@@ -50,7 +50,7 @@ public final class IdentityMapper
 		);
 	}
 
-	public static List<IdentityDTO> toGxsIdDTOs(List<IdentityGroupItem> identityGroupItems)
+	public static List<IdentityDTO> toDTOs(List<IdentityGroupItem> identityGroupItems)
 	{
 		return emptyIfNull(identityGroupItems).stream()
 				.map(IdentityMapper::toDTO)
