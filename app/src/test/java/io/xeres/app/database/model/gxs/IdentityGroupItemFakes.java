@@ -23,8 +23,8 @@ import io.xeres.app.xrs.service.identity.IdentityRsService;
 import io.xeres.app.xrs.service.identity.item.IdentityGroupItem;
 import io.xeres.common.id.GxsId;
 import io.xeres.common.id.Sha1Sum;
+import io.xeres.testutils.GxsIdFakes;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.commons.lang3.RandomUtils;
 
 import java.time.Instant;
 import java.util.EnumSet;
@@ -38,7 +38,7 @@ public final class IdentityGroupItemFakes
 
 	public static IdentityGroupItem createIdentityGroupItem()
 	{
-		return createIdentityGroupItem(new GxsId(RandomUtils.nextBytes(16)), RandomStringUtils.randomAlphabetic(8));
+		return createIdentityGroupItem(GxsIdFakes.createGxsId(), RandomStringUtils.randomAlphabetic(8));
 	}
 
 	public static IdentityGroupItem createIdentityGroupItem(GxsId gxsId, String name)
