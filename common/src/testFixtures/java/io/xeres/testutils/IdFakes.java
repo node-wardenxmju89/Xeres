@@ -20,6 +20,7 @@
 package io.xeres.testutils;
 
 import io.xeres.common.id.GxsId;
+import io.xeres.common.id.LocationId;
 import io.xeres.common.id.MessageId;
 import org.apache.commons.lang3.RandomUtils;
 
@@ -32,12 +33,17 @@ public final class IdFakes
 
 	public static GxsId createGxsId()
 	{
-		return new GxsId(RandomUtils.nextBytes(16));
+		return new GxsId(RandomUtils.nextBytes(GxsId.LENGTH));
 	}
 
 	public static MessageId createMessageId()
 	{
-		return new MessageId(RandomUtils.nextBytes(20));
+		return new MessageId(RandomUtils.nextBytes(MessageId.LENGTH));
+	}
+
+	public static LocationId createLocationId()
+	{
+		return new LocationId(RandomUtils.nextBytes(LocationId.LENGTH));
 	}
 
 	public static long createLong()
