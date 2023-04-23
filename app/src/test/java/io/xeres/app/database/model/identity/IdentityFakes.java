@@ -20,10 +20,9 @@
 package io.xeres.app.database.model.identity;
 
 import io.xeres.app.xrs.service.identity.item.IdentityGroupItem;
-import io.xeres.common.id.GxsId;
-import io.xeres.common.id.Id;
 import io.xeres.common.identity.Type;
-import org.apache.commons.lang3.RandomStringUtils;
+import io.xeres.testutils.IdFakes;
+import io.xeres.testutils.StringFakes;
 
 import static io.xeres.common.dto.identity.IdentityConstants.OWN_IDENTITY_ID;
 
@@ -41,14 +40,14 @@ public final class IdentityFakes
 		return id++;
 	}
 
-	public static IdentityGroupItem createOwnIdentity()
+	public static IdentityGroupItem createOwn()
 	{
-		return createOwnIdentity(RandomStringUtils.randomAlphabetic(4, 8));
+		return createOwn(StringFakes.createNickname());
 	}
 
-	public static IdentityGroupItem createOwnIdentity(String name)
+	public static IdentityGroupItem createOwn(String name)
 	{
-		var identity = new IdentityGroupItem(new GxsId(Id.toBytes("325e3801988a347347ef3e5ae24a63ba")), name);
+		var identity = new IdentityGroupItem(IdFakes.createGxsId(), name);
 		identity.setId(getUniqueId());
 		identity.setType(Type.OWN);
 		return identity;

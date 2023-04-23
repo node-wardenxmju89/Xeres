@@ -23,11 +23,9 @@ import io.xeres.app.xrs.service.forum.ForumRsService;
 import io.xeres.app.xrs.service.forum.item.ForumMessageItem;
 import io.xeres.common.id.GxsId;
 import io.xeres.common.id.MessageId;
-import io.xeres.testutils.GxsIdFakes;
+import io.xeres.testutils.IdFakes;
+import io.xeres.testutils.TimeFakes;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.commons.lang3.RandomUtils;
-
-import java.time.Instant;
 
 public final class ForumMessageItemFakes
 {
@@ -38,13 +36,13 @@ public final class ForumMessageItemFakes
 
 	public static ForumMessageItem createForumMessageItem()
 	{
-		return createForumMessageItem(GxsIdFakes.createGxsId(), new MessageId(RandomUtils.nextBytes(20)), RandomStringUtils.randomAlphabetic(8));
+		return createForumMessageItem(IdFakes.createGxsId(), IdFakes.createMessageId(), RandomStringUtils.randomAlphabetic(8));
 	}
 
 	private static ForumMessageItem createForumMessageItem(GxsId gxsId, MessageId messageId, String name)
 	{
 		var item = new ForumMessageItem(gxsId, messageId, name);
-		item.setPublished(Instant.now());
+		item.setPublished(TimeFakes.createInstant());
 		item.setService(new ForumRsService(null, null, null, null, null));
 		return item;
 	}

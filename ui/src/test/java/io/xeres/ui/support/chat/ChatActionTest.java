@@ -19,7 +19,8 @@
 
 package io.xeres.ui.support.chat;
 
-import io.xeres.testutils.GxsIdFakes;
+import io.xeres.testutils.IdFakes;
+import io.xeres.testutils.StringFakes;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,17 +30,18 @@ class ChatActionTest
 	@Test
 	void ChatAction_HasMessageLine_OK()
 	{
-		var gxsId = GxsIdFakes.createGxsId();
-		var action = new ChatAction(ChatAction.Type.JOIN, "Foobar", gxsId);
+		var gxsId = IdFakes.createGxsId();
+		var nickname = StringFakes.createNickname();
+		var action = new ChatAction(ChatAction.Type.JOIN, nickname, gxsId);
 
 		assertTrue(action.isPresenceEvent());
-		assertEquals("Foobar (" + gxsId + ")", action.getPresenceLine());
+		assertEquals(nickname + " (" + gxsId + ")", action.getPresenceLine());
 	}
 
 	@Test
 	void ChatAction_HasMessageLine_None()
 	{
-		var action = new ChatAction(ChatAction.Type.SAY, "Foobar", GxsIdFakes.createGxsId());
+		var action = new ChatAction(ChatAction.Type.SAY, StringFakes.createNickname(), IdFakes.createGxsId());
 
 		assertFalse(action.isPresenceEvent());
 	}
