@@ -19,6 +19,7 @@
 
 package io.xeres.app.database.repository;
 
+import io.xeres.app.database.model.forum.ForumMessageItemSummary;
 import io.xeres.app.xrs.service.forum.item.ForumMessageItem;
 import io.xeres.common.id.GxsId;
 import io.xeres.common.id.MessageId;
@@ -38,4 +39,6 @@ public interface GxsForumMessageRepository extends JpaRepository<ForumMessageIte
 	List<ForumMessageItem> findAllByGxsIdAndPublishedAfter(GxsId groupId, Instant since);
 
 	List<ForumMessageItem> findAllByGxsIdAndMessageIdIn(GxsId groupId, Set<MessageId> messageIds);
+
+	List<ForumMessageItemSummary> findSummaryAllByGxsId(GxsId groupId);
 }
