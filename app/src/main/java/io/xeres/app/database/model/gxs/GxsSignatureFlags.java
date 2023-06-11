@@ -21,8 +21,17 @@ package io.xeres.app.database.model.gxs;
 
 public enum GxsSignatureFlags
 {
-	ENCRYPTED,
+	ENCRYPTED, // unused?
 	ALL_SIGNED, // unused?
-	THREAD_HEAD,
-	NONE_REQUIRED
+	THREAD_HEAD, // unused?
+	NONE_REQUIRED, // set for all services but never checked
+	UNUSED_1,
+	UNUSED_2,
+	UNUSED_3,
+	UNUSED_4,
+	ANTI_SPAM,
+	AUTHENTICATION_REQUIRED, // unused?
+	IF_NO_PUB_SIGN, // unused
+	TRACK_MESSAGES, // unused
+	ANTI_SPAM_2
 }

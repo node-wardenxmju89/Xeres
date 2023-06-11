@@ -31,10 +31,16 @@ final class GxsMetaAndDataSerializer
 		throw new UnsupportedOperationException("Utility class");
 	}
 
-	static int serialize(ByteBuf buf, GxsMetaAndData gxsMetaAndData, Set<SerializationFlags> flags)
+	static int serialize(ByteBuf buf, GxsMetaAndData gxsMetaAndData, Set<SerializationFlags> flags, GxsMetaAndDataResult result)
 	{
 		var dataSize = gxsMetaAndData.writeDataObject(buf, flags);
 		var metaSize = gxsMetaAndData.writeMetaObject(buf, flags);
+
+		if (result != null)
+		{
+			result.setDataSize(dataSize);
+			result.setMetaSize(metaSize);
+		}
 
 		return dataSize + metaSize;
 	}
