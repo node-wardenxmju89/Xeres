@@ -19,6 +19,8 @@
 
 package io.xeres.common.rest.notification.forum;
 
-public record ForumNotification()
+import io.xeres.common.rest.notification.Notification;
+
+public record ForumNotification(Object action) implements Notification
 {
 }
