@@ -19,13 +19,13 @@
 
 package io.xeres.common.rest.forum;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
 public record CreateForumRequest(
-		@NotNull
+		@NotBlank(message = "Name must not be empty")
 		String name,
 
-		@NotNull
+		@NotBlank(message = "Description must not be empty")
 		String description
 )
 {
