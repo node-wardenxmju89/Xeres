@@ -24,10 +24,15 @@ import javafx.event.Event;
 import javafx.event.EventType;
 import javafx.scene.control.TableView;
 
+import java.io.Serial;
+
 public class ProfileContextMenu extends Event
 {
 	public static final EventType<ProfileContextMenu> ALL = new EventType<>("PROFILE_CONTEXT_MENU_ALL");
 	public static final EventType<ProfileContextMenu> DELETE = new EventType<>("PROFILE_CONTEXT_MENU_DELETE");
+
+	@Serial
+	private static final long serialVersionUID = 8032581689271796522L;
 
 	private final transient TableView<Profile> tableView;
 
