@@ -19,9 +19,8 @@
 
 package io.xeres.app.net.dht;
 
+import io.xeres.app.crypto.hash.sha1.Sha1MessageDigest;
 import io.xeres.common.id.LocationId;
-import io.xeres.common.id.Sha1Sum;
-import org.bouncycastle.crypto.digests.SHA1Digest;
 
 import java.nio.charset.StandardCharsets;
 
@@ -36,14 +35,10 @@ final class NodeId
 
 	static byte[] create(LocationId locationId)
 	{
-		var sha1sum = new byte[Sha1Sum.LENGTH];
-
-		var digest = new SHA1Digest();
+		var md = new Sha1MessageDigest();
 		var version = VERSION.getBytes(StandardCharsets.US_ASCII);
-		digest.update(version, 0, version.length);
-		digest.update(locationId.getBytes(), 0, LocationId.LENGTH);
-		digest.doFinal(sha1sum, 0);
-
-		return sha1sum;
+		md.update(version);
+		md.update(locationId.getBytes());
+		return md.getBytes();
 	}
 }
