@@ -29,7 +29,7 @@ public class StageReadyEvent extends ApplicationEvent
 	public StageReadyEvent(Stage primaryStage)
 	{
 		super(primaryStage);
-		this.stage = primaryStage;
+		stage = primaryStage;
 	}
 
 	public Stage getStage()
