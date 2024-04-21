@@ -23,6 +23,11 @@ import io.xeres.common.id.LocationId;
 
 public final class VirtualLocationId
 {
+	private VirtualLocationId()
+	{
+		throw new UnsupportedOperationException("Utility class");
+	}
+
 	public static LocationId fromTunnel(int tunnelId)
 	{
 		var buf = new byte[LocationId.LENGTH];
