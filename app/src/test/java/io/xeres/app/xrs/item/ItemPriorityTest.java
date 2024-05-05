@@ -31,11 +31,12 @@ class ItemPriorityTest
 	{
 		assertEquals(2, BACKGROUND.getPriority());
 		assertEquals(3, DEFAULT.getPriority());
+		assertEquals(5, NORMAL.getPriority());
 		assertEquals(6, HIGH.getPriority());
 		assertEquals(7, INTERACTIVE.getPriority());
 		assertEquals(8, IMPORTANT.getPriority());
 		assertEquals(9, REALTIME.getPriority());
 
-		assertEquals(6, values().length);
+		assertEquals(7, values().length);
 	}
 }
