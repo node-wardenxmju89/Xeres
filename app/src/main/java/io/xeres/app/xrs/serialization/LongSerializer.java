@@ -23,8 +23,6 @@ import io.netty.buffer.ByteBuf;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Objects;
-
 final class LongSerializer
 {
 	private static final Logger log = LoggerFactory.getLogger(LongSerializer.class);
@@ -35,12 +33,11 @@ final class LongSerializer
 	}
 
 	@SuppressWarnings("SameReturnValue")
-	static int serialize(ByteBuf buf, Long l)
+	static int serialize(ByteBuf buf, long value)
 	{
-		Objects.requireNonNull(l, "Null long not supported");
-		log.trace("Writing long: {}", l);
+		log.trace("Writing long: {}", value);
 		buf.ensureWritable(8);
-		buf.writeLong(l);
+		buf.writeLong(value);
 		return 8;
 	}
 

@@ -19,13 +19,18 @@
 
 package io.xeres.app.xrs.service.filetransfer.item;
 
+import io.xeres.app.xrs.common.FileData;
 import io.xeres.app.xrs.item.Item;
 import io.xeres.app.xrs.item.ItemPriority;
+import io.xeres.app.xrs.serialization.RsSerialized;
 import io.xeres.app.xrs.service.RsServiceType;
+
+import static io.xeres.app.xrs.serialization.TlvType.FILE_DATA;
 
 public class FileTransferDataItem extends Item
 {
-	// XXX: add file data fd
+	@RsSerialized(tlvType = FILE_DATA)
+	private FileData fileData;
 
 	@Override
 	public int getServiceType()
