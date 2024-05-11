@@ -20,10 +20,12 @@
 package io.xeres.app.xrs.service.turtle.item;
 
 import io.xeres.app.xrs.item.ItemPriority;
+import io.xeres.app.xrs.serialization.RsSerialized;
 
 public class TurtleGenericFastDataItem extends TurtleGenericTunnelItem implements Cloneable
 {
-	// XXX: do se need a shouldStamp()? see also for the fast version
+	@RsSerialized
+	private byte[] tunnelData;
 
 	public TurtleGenericFastDataItem()
 	{
@@ -43,16 +45,29 @@ public class TurtleGenericFastDataItem extends TurtleGenericTunnelItem implement
 	}
 
 	@Override
+	public boolean shouldStampTunnel()
+	{
+		return true;
+	}
+
+	public byte[] getTunnelData()
+	{
+		return tunnelData;
+	}
+
+	@Override
 	public String toString()
 	{
 		return "TurtleGenericFastDataItem{" +
-				"tunnelData.length=" + super.getTunnelData().length +
+				"tunnelData.length=" + getTunnelData().length +
 				'}';
 	}
 
 	@Override
 	public TurtleGenericFastDataItem clone()
 	{
-		return (TurtleGenericFastDataItem) super.clone();
+		var clone = (TurtleGenericFastDataItem) super.clone();
+		clone.tunnelData = tunnelData.clone();
+		return clone;
 	}
 }
