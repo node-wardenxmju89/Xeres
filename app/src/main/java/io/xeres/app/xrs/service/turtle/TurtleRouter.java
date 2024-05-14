@@ -39,4 +39,6 @@ public interface TurtleRouter
 	void sendTurtleData(LocationId virtualPeerId, TurtleGenericTunnelItem item);
 
 	boolean isVirtualPeer(LocationId locationId);
+
+	int turtleSearch(String search, TurtleRsClient client);
 }
