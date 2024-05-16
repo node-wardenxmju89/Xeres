@@ -23,8 +23,9 @@ import io.xeres.common.file.FileType;
 
 import java.util.Objects;
 
-// XXX: missing children, parent? actually I should rename this because it's more like a Turtle/FT FileSearch than a File on disk..
+// XXX: missing children, parent?
 public record File(
+		long id,
 		String name,
 		long size,
 		FileType type,
@@ -37,12 +38,12 @@ public record File(
 		if (this == o) return true;
 		if (o == null || getClass() != o.getClass()) return false;
 		File file = (File) o;
-		return Objects.equals(hash, file.hash);
+		return id == file.id;
 	}
 
 	@Override
 	public int hashCode()
 	{
-		return Objects.hashCode(hash);
+		return Objects.hashCode(id);
 	}
 }
