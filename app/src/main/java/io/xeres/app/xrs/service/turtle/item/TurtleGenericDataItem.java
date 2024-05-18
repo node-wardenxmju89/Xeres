@@ -31,6 +31,11 @@ public class TurtleGenericDataItem extends TurtleGenericTunnelItem implements Cl
 		// Required
 	}
 
+	public TurtleGenericDataItem(byte[] data)
+	{
+		tunnelData = data;
+	}
+
 	@Override
 	public int getSubType()
 	{
