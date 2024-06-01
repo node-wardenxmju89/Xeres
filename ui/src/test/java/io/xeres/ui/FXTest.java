@@ -24,7 +24,7 @@ import org.junit.jupiter.api.BeforeAll;
 
 /**
  * Extend your test from this abstract class if you don't use testfx's ApplicationExtension.class
- * (for example you use Spring Boot's SpringExtension.class.<br>
+ * (for example you use Spring Boot's SpringExtension.class).<br>
  * Note that depending on how you run the tests, the platform might already be running.
  */
 abstract public class FXTest
