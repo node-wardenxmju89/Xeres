@@ -20,6 +20,7 @@
 package io.xeres.ui.support.uri;
 
 import io.xeres.ui.support.contentline.Content;
+import io.xeres.ui.support.markdown.LinkAction;
 import org.springframework.web.util.UriComponents;
 
 public interface ContentParser
@@ -30,5 +31,5 @@ public interface ContentParser
 
 	String getAuthority();
 
-	Content parse(UriComponents uriComponents, String text);
+	Content parse(UriComponents uriComponents, String text, LinkAction linkAction);
 }
