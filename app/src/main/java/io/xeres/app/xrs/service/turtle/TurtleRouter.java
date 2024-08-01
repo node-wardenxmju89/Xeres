@@ -19,8 +19,8 @@
 
 package io.xeres.app.xrs.service.turtle;
 
+import io.xeres.app.database.model.location.Location;
 import io.xeres.app.xrs.service.turtle.item.TurtleGenericTunnelItem;
-import io.xeres.common.id.LocationId;
 import io.xeres.common.id.Sha1Sum;
 
 public interface TurtleRouter
@@ -36,9 +36,9 @@ public interface TurtleRouter
 	 */
 	void forceReDiggTunnel(Sha1Sum hash);
 
-	void sendTurtleData(LocationId virtualPeerId, TurtleGenericTunnelItem item);
+	void sendTurtleData(Location virtualPeer, TurtleGenericTunnelItem item);
 
-	boolean isVirtualPeer(LocationId locationId);
+	boolean isVirtualPeer(Location location);
 
 	int turtleSearch(String search, TurtleRsClient client);
 }
