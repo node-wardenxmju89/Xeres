@@ -19,7 +19,7 @@
 
 package io.xeres.app.util.expression;
 
-public class SizeExpression extends RelationalExpression<Integer>
+public class SizeExpression extends RelationalExpression
 {
 	public SizeExpression(Operator operator, int lowerValue, int higherValue)
 	{
@@ -33,7 +33,7 @@ public class SizeExpression extends RelationalExpression<Integer>
 	}
 
 	@Override
-	Integer getValue(FileEntry fileEntry)
+	int getValue(FileEntry fileEntry)
 	{
 		return Math.clamp(fileEntry.getSize(), 0, Integer.MAX_VALUE);
 	}
