@@ -94,9 +94,7 @@ public class FileClient
 	public Mono<Void> removeDownload(long id)
 	{
 		return webClient.delete()
-				.uri(uriBuilder -> uriBuilder
-						.path("/downloads/{id}")
-						.build(id))
+				.uri("/downloads/{id}", id)
 				.retrieve()
 				.bodyToMono(Void.class);
 	}
