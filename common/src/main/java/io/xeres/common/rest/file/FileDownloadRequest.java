@@ -19,13 +19,14 @@
 
 package io.xeres.common.rest.file;
 
+import io.xeres.common.id.LocationId;
 import jakarta.validation.constraints.NotNull;
 
 public record FileDownloadRequest(
 		@NotNull String name,
 		@NotNull String hash,
 		long size,
-		String locationId
+		LocationId locationId
 )
 {
 }
