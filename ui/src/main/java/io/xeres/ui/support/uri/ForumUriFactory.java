@@ -19,6 +19,8 @@
 
 package io.xeres.ui.support.uri;
 
+import io.xeres.common.id.GxsId;
+import io.xeres.common.id.MessageId;
 import io.xeres.ui.support.contentline.Content;
 import io.xeres.ui.support.contentline.ContentText;
 import io.xeres.ui.support.contentline.ContentUri;
@@ -28,19 +30,13 @@ import org.springframework.web.util.UriComponents;
 
 import java.util.stream.Stream;
 
-public class BoardsContentParser implements ContentParser
+public class ForumUriFactory extends AbstractUriFactory
 {
+	private static final String AUTHORITY = "forum";
+
 	private static final String PARAMETER_NAME = "name";
 	private static final String PARAMETER_ID = "id";
 	private static final String PARAMETER_MSGID = "msgid";
-
-	private static final String AUTHORITY = "posted";
-
-	@Override
-	public String getProtocol()
-	{
-		return PROTOCOL_RETROSHARE;
-	}
 
 	@Override
 	public String getAuthority()
@@ -49,26 +45,37 @@ public class BoardsContentParser implements ContentParser
 	}
 
 	@Override
-	public Content parse(UriComponents uriComponents, String text, UriAction uriAction)
+	public Content create(UriComponents uriComponents, String text, UriAction uriAction)
 	{
 		var name = uriComponents.getQueryParams().getFirst(PARAMETER_NAME);
-		var boardId = uriComponents.getQueryParams().getFirst(PARAMETER_ID);
+		var id = uriComponents.getQueryParams().getFirst(PARAMETER_ID);
 		var msgId = uriComponents.getQueryParams().getFirst(PARAMETER_MSGID);
 
-		if (Stream.of(name, boardId).anyMatch(StringUtils::isBlank))
+		if (Stream.of(name, id).anyMatch(StringUtils::isBlank))
 		{
 			return ContentText.EMPTY;
 		}
 
-		return new ContentUri(boardId, name, uri -> uriAction.openUri(this));
+		var forumUri = new ForumUri(name, GxsId.fromString(id), StringUtils.isNotBlank(msgId) ? MessageId.fromString(msgId) : null);
+
+		return new ContentUri(msgId, name, uri -> uriAction.openUri(forumUri));
 	}
 
-	public static String generate(String name, String id, String msgid)
+	public static String generate(String name, GxsId id, MessageId msgId)
 	{
-		var uri = ContentParser.buildUri(PROTOCOL_RETROSHARE, AUTHORITY,
+		var uri = buildUri(PROTOCOL_RETROSHARE, AUTHORITY,
 				PARAMETER_NAME, name,
-				PARAMETER_ID, id,
-				PARAMETER_MSGID, msgid);
+				PARAMETER_ID, id.toString(),
+				PARAMETER_MSGID, msgId.toString());
+
+		return "<a href=\"" + uri + "\">" + name + "</a>";
+	}
+
+	public static String generate(String name, GxsId id)
+	{
+		var uri = buildUri(PROTOCOL_RETROSHARE, AUTHORITY,
+				PARAMETER_NAME, name,
+				PARAMETER_ID, id.toString());
 
 		return "<a href=\"" + uri + "\">" + name + "</a>";
 	}

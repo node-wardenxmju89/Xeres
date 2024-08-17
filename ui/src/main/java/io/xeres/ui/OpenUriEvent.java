@@ -20,8 +20,8 @@
 package io.xeres.ui;
 
 import io.xeres.common.events.SynchronousEvent;
-import io.xeres.ui.support.uri.ContentParser;
+import io.xeres.ui.support.uri.Uri;
 
-public record OpenUriEvent(ContentParser contentParser) implements SynchronousEvent
+public record OpenUriEvent(Uri uri) implements SynchronousEvent
 {
 }
