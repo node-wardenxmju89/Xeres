@@ -21,7 +21,7 @@ package io.xeres.app.xrs.service.status;
 
 import org.junit.jupiter.api.Test;
 
-import static io.xeres.app.xrs.service.status.item.StatusItem.Status.*;
+import static io.xeres.app.xrs.service.status.ChatStatus.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class StatusTest
