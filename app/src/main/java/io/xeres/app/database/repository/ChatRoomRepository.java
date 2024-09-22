@@ -34,6 +34,8 @@ public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long>
 {
 	Optional<ChatRoom> findByRoomIdAndIdentityGroupItem(long roomId, IdentityGroupItem identityGroupItem);
 
+	Optional<ChatRoom> findByRoomId(long roomId); // Should eventually go away when we have multiple identities but... not sure yet
+
 	List<ChatRoom> findAllBySubscribedTrueAndJoinedFalse();
 
 	@Modifying
