@@ -19,6 +19,8 @@
 
 package io.xeres.common.rest.contact;
 
-public record Contact(String name, long profileId, long identityId)
+import io.xeres.common.location.Availability;
+
+public record Contact(String name, long profileId, long identityId, Availability availability)
 {
 }
