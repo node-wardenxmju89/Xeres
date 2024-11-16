@@ -27,7 +27,7 @@ public class LocationIdXmlAdapter extends XmlAdapter<String, LocationId>
 	@Override
 	public LocationId unmarshal(String v)
 	{
-		return new LocationId(v);
+		return LocationId.fromString(v);
 	}
 
 	@Override
