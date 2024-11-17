@@ -26,7 +26,7 @@ import java.time.Instant;
 
 import static io.xeres.ui.support.util.DateUtils.DATE_TIME_DISPLAY;
 
-public class DateCell extends TreeTableCell<ForumMessage, Instant>
+class DateCell extends TreeTableCell<ForumMessage, Instant>
 {
 	public DateCell()
 	{
