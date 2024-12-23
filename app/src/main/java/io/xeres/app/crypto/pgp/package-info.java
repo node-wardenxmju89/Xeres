@@ -18,7 +18,7 @@
  */
 
 /**
- * Implements all PGP related functions. Used for creating the private and public PGP keys
+ * PGP related functions. Used for creating the private and public PGP keys
  * which identify one profile, also known as a user. Locations' certificates are then signed using
  * the <i>private key</i>.<p>
  * The <i>public key</i> is distributed to other profiles so that they can verify the location's certificate
