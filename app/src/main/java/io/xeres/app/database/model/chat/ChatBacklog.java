@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 by David Gerber - https://zapek.com
+ * Copyright (c) 2024-2025 by David Gerber - https://zapek.com
  *
  * This file is part of Xeres.
  *
@@ -80,9 +80,9 @@ public class ChatBacklog
 		return created;
 	}
 
-	public void setCreated(Instant timestamp)
+	public void setCreated(Instant created)
 	{
-		this.created = timestamp;
+		this.created = created;
 	}
 
 	public boolean isOwn()
