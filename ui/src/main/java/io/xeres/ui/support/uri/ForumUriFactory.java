@@ -54,6 +54,6 @@ public class ForumUriFactory extends AbstractUriFactory
 
 		var forumUri = new ForumUri(name, GxsId.fromString(id), StringUtils.isNotBlank(msgId) ? MessageId.fromString(msgId) : null);
 
-		return new ContentUri(forumUri.toString(), StringUtils.isNotBlank(text) ? text : name, uri -> uriAction.openUri(forumUri));
+		return new ContentUri(forumUri, StringUtils.isNotBlank(text) ? text : name, uriAction::openUri);
 	}
 }
