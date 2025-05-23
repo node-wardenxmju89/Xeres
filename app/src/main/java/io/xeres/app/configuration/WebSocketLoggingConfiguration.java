@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 by David Gerber - https://zapek.com
+ * Copyright (c) 2024-2025 by David Gerber - https://zapek.com
  *
  * This file is part of Xeres.
  *
@@ -34,7 +34,7 @@ public class WebSocketLoggingConfiguration
 	}
 
 	@PostConstruct
-	public void init()
+	private void init()
 	{
 		// Avoids stats messages printed each 30 minutes
 		webSocketMessageBrokerStats.setLoggingPeriod(0L);
