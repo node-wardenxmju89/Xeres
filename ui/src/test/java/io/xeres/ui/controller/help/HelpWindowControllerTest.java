@@ -54,7 +54,7 @@ class HelpWindowControllerTest
 	private HelpWindowController controller;
 
 	@Test
-	void textFxmlLoading() throws IOException
+	void testFxmlLoading() throws IOException
 	{
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/help/help.fxml"));
 
@@ -65,6 +65,5 @@ class HelpWindowControllerTest
 		Parent root = loader.load();
 
 		assertNotNull(root);
-
 	}
 }
