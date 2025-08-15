@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 by David Gerber - https://zapek.com
+ * Copyright (c) 2023-2025 by David Gerber - https://zapek.com
  *
  * This file is part of Xeres.
  *
@@ -26,21 +26,21 @@ import java.time.Instant;
 
 public interface ForumMessageItemSummary
 {
-	long getId();
+	long id();
 
-	GxsId getGxsId();
+	GxsId gxsId();
 
-	MessageId getMessageId();
+	MessageId messageId();
 
-	MessageId getOriginalMessageId();
+	MessageId originalMessageId();
 
-	MessageId getParentId();
+	MessageId parentId();
 
-	GxsId getAuthorId();
+	GxsId authorId();
 
-	String getName();
+	String name();
 
-	Instant getPublished();
+	Instant published();
 
-	boolean isRead();
+	boolean read();
 }
