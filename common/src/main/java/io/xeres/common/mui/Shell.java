@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 by David Gerber - https://zapek.com
+ * Copyright (c) 2024-2025 by David Gerber - https://zapek.com
  *
  * This file is part of Xeres.
  *
@@ -22,4 +22,8 @@ package io.xeres.common.mui;
 public interface Shell
 {
 	ShellResult sendCommand(String input);
+
+	String getPreviousCommand();
+
+	String getNextCommand();
 }
